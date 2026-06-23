@@ -1,0 +1,140 @@
+{
+  "theme": "Dark",
+  "archetype": "5 (Luxury)",
+  "domain": "Luxury Granite, Marble, Onyx, Tiles, Sanitary",
+  "vibe": "Apple meets luxury architecture. Deep Black & Gold. Cinematic, Moody, Expensive.",
+  "colors": {
+    "background": {
+      "main": "#050505",
+      "secondary": "#111111",
+      "tertiary": "#1A1A1A"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#B0B0B0",
+      "muted": "#737373"
+    },
+    "accent": {
+      "gold": "#D4AF37",
+      "gold_light": "#F5E7A3",
+      "gold_dark": "#B8860B",
+      "gold_gradient": "linear-gradient(135deg, #D4AF37, #F5E7A3, #B8860B)"
+    },
+    "borders": {
+      "glass": "rgba(212, 175, 55, 0.2)",
+      "glass_light": "rgba(255, 255, 255, 0.1)",
+      "dark": "#2c2c2c"
+    },
+    "surfaces": {
+      "glassmorphism": "backdrop-blur-xl bg-black/60",
+      "card_dark": "#111111",
+      "admin_sidebar": "#050505",
+      "admin_header": "#111111"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Outfit",
+      "accent": "Space Grotesk"
+    },
+    "sizing": {
+      "h1": "text-4xl sm:text-5xl lg:text-7xl tracking-tighter leading-none",
+      "h2": "text-3xl sm:text-4xl lg:text-5xl tracking-tight leading-tight",
+      "h3": "text-2xl sm:text-3xl tracking-tight",
+      "body": "text-base lg:text-lg leading-relaxed",
+      "small": "text-sm tracking-wide text-[#B0B0B0]"
+    },
+    "rules": {
+      "heading_weight": "font-light",
+      "body_weight": "font-light",
+      "uppercase_labels": "tracking-[0.2em] uppercase text-xs sm:text-sm font-medium text-[#D4AF37]"
+    }
+  },
+  "spacing_and_layout": {
+    "philosophy": "Contemplative Minimalism, Temple-like reverence. Large margins, cinematic pacing.",
+    "containers": "max-w-[1400px] mx-auto px-6 lg:px-12",
+    "section_padding": "py-24 lg:py-32",
+    "grids": {
+      "bento_marketing": "grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-6 lg:gap-8",
+      "dashboard_admin": "grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "masonry_gallery": "columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-gradient-to-r from-[#D4AF37] to-[#B8860B] text-black font-medium px-8 py-4 rounded-none hover:scale-105 transition-transform duration-300",
+      "secondary": "border border-[#D4AF37]/30 text-[#D4AF37] bg-black/50 backdrop-blur-md px-8 py-4 rounded-none hover:bg-[#D4AF37]/10 transition-colors duration-300",
+      "magnetic": "Wrap with Framer Motion for magnetic effect"
+    },
+    "cards": {
+      "luxury_product": "bg-[#111111] border border-white/5 hover:border-[#D4AF37]/30 transition-all duration-500 hover:-translate-y-2 shadow-2xl shadow-black/50 overflow-hidden",
+      "glass_testimonial": "backdrop-blur-xl bg-black/40 border border-white/10 p-8",
+      "admin_widget": "bg-[#111111] rounded-xl border border-white/5 p-6 shadow-lg"
+    },
+    "navigation": {
+      "style": "Fixed, glassmorphism header (backdrop-blur-2xl bg-[#050505]/70), no bottom border or 1px white/5.",
+      "links": "text-white/70 hover:text-[#D4AF37] transition-colors text-sm uppercase tracking-[0.15em]"
+    }
+  },
+  "motion_and_interactions": {
+    "cursor": "Custom cursor spotlight using Framer Motion (mix-blend-mode: exclusion or radial-gradient of gold).",
+    "parallax": "Lenis smooth scroll + Framer Motion useScroll mapping y progress to image scale/y-axis.",
+    "hover_states": "Images scale up (1.05) inside overflow-hidden bounds. Borders glow gold on hover.",
+    "page_transitions": "Fade and upward slide (opacity 0->1, y 20->0)."
+  },
+  "media": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/36327398/pexels-photo-36327398.jpeg",
+        "description": "Black marble with striking white veins"
+      }
+    ],
+    "granite_showcase": [
+      {
+        "url": "https://images.pexels.com/photos/5623223/pexels-photo-5623223.jpeg",
+        "description": "Intricate black and white marble/granite texture"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1758055660837-6889c3cb3898",
+        "description": "Pale pink and white marble with natural veining"
+      }
+    ],
+    "onyx_showcase": [
+      {
+        "url": "https://images.unsplash.com/photo-1594896733292-9a77b5809c63",
+        "description": "Gold/brown and black abstract onyx texture"
+      }
+    ],
+    "tiles_sanitary": [
+      {
+        "url": "https://images.unsplash.com/photo-1756079664354-34944e001f6d",
+        "description": "Modern bathroom with marble vanity"
+      },
+      {
+        "url": "https://images.pexels.com/photos/6957081/pexels-photo-6957081.jpeg",
+        "description": "Round ceramic bathtub and sink"
+      }
+    ],
+    "architecture_lifestyle": [
+      {
+        "url": "https://images.unsplash.com/photo-1772354002394-12a5897cd7d6",
+        "description": "Dark entrance with glass doors and overhead decoration"
+      },
+      {
+        "url": "https://images.pexels.com/photos/33614384/pexels-photo-33614384.jpeg",
+        "description": "Detailed view of ornate stone columns"
+      }
+    ]
+  },
+  "instructions_to_main_agent": {
+    "framework": "Use React + Tailwind CSS + Framer Motion. Shadcn UI for complex interactives (admin dashboard).",
+    "testing": "All interactive elements MUST have a data-testid attribute in kebab-case (e.g., data-testid='submit-inquiry-button').",
+    "images": "Use ONLY the URLs provided in the media section. NO placeholders.",
+    "layout_rules": "Avoid center-everything disease. Use grids, diagonals, and negative space. Overlay max opacity is bg-black/50.",
+    "typography_rules": "H1/H2 must be Cormorant Garamond. Body must be Outfit. Use tracking-tighter for huge headings, tracking-[0.2em] for overlines.",
+    "color_rules": "Strict adherence to #050505, #111111, #D4AF37. Never use generic blue/red/green unless purely functional in the admin panel.",
+    "component_rules": "Marketing sections use raw HTML/Tailwind for bento/asymmetry. Forms/Admin use Shadcn but heavily styled to match the dark/gold theme.",
+    "motion_rules": "Lenis is required for smooth scroll. Framer Motion for scroll-triggered reveals and magnetic buttons."
+  }
+}
