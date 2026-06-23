@@ -40,7 +40,7 @@ export default function Hero() {
       <div className="absolute inset-0 pointer-events-none">
         {Array.from({ length: 18 }).map((_, i) => (
           <span
-            key={i}
+            key={`particle-${i}`}
             className="absolute rounded-full bg-[var(--gold-2)]/40 blur-sm float-y"
             style={{
               width: 3 + Math.random() * 5,

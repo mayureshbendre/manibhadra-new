@@ -23,7 +23,7 @@ export default function Testimonials() {
         <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[var(--bg-primary)] to-transparent z-10 pointer-events-none" />
         <div className="flex gap-6 marquee-track w-max">
           {items.map((t, i) => (
-            <div key={i} className="w-[440px] glass glass-gold p-8 flex-shrink-0">
+            <div key={`${t.name}-${i}`} className="w-[440px] glass glass-gold p-8 flex-shrink-0">
               <Quote className="w-7 h-7 text-[var(--gold-1)]" />
               <p className="mt-5 text-white/85 leading-relaxed text-[0.95rem] font-display italic">"{t.quote}"</p>
               <div className="mt-6 pt-5 border-t border-[var(--border-glass)]">

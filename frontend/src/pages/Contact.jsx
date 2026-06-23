@@ -28,8 +28,8 @@ export default function Contact() {
                 { Icon: Mail, label: "Email", val: COMPANY.email },
                 { Icon: Phone, label: "Phone", val: COMPANY.phone },
                 { Icon: Clock, label: "Open", val: "Mon–Sat · 10:00 to 19:00" },
-              ].map((c, i) => (
-                <div key={i} className="glass glass-gold p-5 flex items-start gap-4">
+              ].map((c) => (
+                <div key={c.label} className="glass glass-gold p-5 flex items-start gap-4">
                   <c.Icon className="w-5 h-5 text-[var(--gold-1)] mt-1" />
                   <div>
                     <div className="text-[0.65rem] tracking-[0.3em] uppercase text-[var(--text-muted)]">{c.label}</div>
