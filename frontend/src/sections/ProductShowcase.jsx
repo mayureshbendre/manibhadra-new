@@ -1,0 +1,70 @@
+import { motion } from "framer-motion";
+import { useRef } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { CATEGORIES } from "@/data/content";
+import { HOME } from "@/constants/testIds";
+
+function Card({ cat, idx }) {
+  const ref = useRef(null);
+  const onMove = (e) => {
+    const el = ref.current; if (!el) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-6px)`;
+  };
+  const onLeave = () => { if (ref.current) ref.current.style.transform = ""; };
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.9, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
+      ref={ref}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      className="tilt-card group relative overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-glass)] aspect-[4/5]"
+    >
+      <img src={cat.image} alt={cat.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-95" />
+      <div className="absolute inset-0 ring-1 ring-transparent group-hover:ring-[var(--gold-1)]/40 transition-all duration-500" />
+      <div className="absolute top-6 left-6 right-6 flex items-start justify-between">
+        <span className="text-[0.62rem] tracking-[0.3em] uppercase text-[var(--gold-2)]">0{idx + 1} / 04</span>
+        <ArrowUpRight className="w-5 h-5 text-white/60 group-hover:text-[var(--gold-1)] transition-all duration-500 group-hover:rotate-45" />
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
+        <span className="text-[0.65rem] tracking-[0.3em] uppercase text-[var(--gold-2)]">{cat.subtitle}</span>
+        <h3 className="font-display text-3xl lg:text-4xl mt-2 mb-3">{cat.title}</h3>
+        <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xs opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700">
+          {cat.description}
+        </p>
+      </div>
+    </motion.div>
+  );
+}
+
+export default function ProductShowcase() {
+  return (
+    <section id="products" data-testid={HOME.productShowcase} className="relative py-32 lg:py-40 px-6 lg:px-12 bg-[var(--bg-primary)]">
+      <div className="max-w-[1500px] mx-auto">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-20">
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="gold-divider" />
+              <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">The Collection</span>
+            </div>
+            <h2 className="font-display text-5xl lg:text-7xl leading-[1] max-w-3xl">
+              Surfaces that <em className="not-italic text-gold-gradient">define</em> a space.
+            </h2>
+          </div>
+          <p className="text-[var(--text-muted)] max-w-md leading-relaxed">
+            Four signature categories. Curated globally. Engineered with the precision of a master craftsman, presented with the silence of a private gallery.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+          {CATEGORIES.map((c, i) => (<Card key={c.key} cat={c} idx={i} />))}
+        </div>
+      </div>
+    </section>
+  );
+}

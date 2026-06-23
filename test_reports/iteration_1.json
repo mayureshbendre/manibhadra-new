@@ -1,0 +1,43 @@
+{
+  "summary": "First-finish smoke test for Manibhadra Stone LLP. All 13 backend endpoints (root, admin auth, inquiry CRUD, product CRUD, stats) returned expected status codes & payloads against the public URL. Frontend homepage loads with all 9 hero/sections + floating WhatsApp; admin login -> dashboard -> tabs (inquiries/products/new product form) -> logout flow works; /contact renders with map iframe; inquiry submission via UI succeeds; gallery modal opens (with forced click — see note).",
+  "tested_scope": ["backend", "frontend", "auth", "integration"],
+  "passed": [
+    "GET /api/ -> 200 {message: Manibhadra Stone LLP API}",
+    "POST /api/admin/login (correct creds) -> 200 access_token",
+    "GET /api/admin/me with Bearer -> 200 {email: admin@manibhadrastone.com}",
+    "POST /api/admin/login (wrong password) -> 401",
+    "GET /api/admin/me without token -> 401",
+    "POST /api/inquiries (public) -> 200 with id, status=new",
+    "GET /api/admin/inquiries -> 200 list",
+    "PATCH /api/admin/inquiries/{id} status=contacted -> 200",
+    "DELETE /api/admin/inquiries/{id} -> 200 {deleted:1}",
+    "GET /api/admin/stats -> 200 {total_inquiries,new_inquiries,total_products}",
+    "POST /api/admin/products -> 200 with id",
+    "GET /api/products?category=granite -> 200 list filtered",
+    "DELETE /api/admin/products/{id} -> 200 {deleted:1}",
+    "Homepage all sections visible (hero, products, gallery, visualizer, story, stats, testimonials, inquiry, footer)",
+    "Floating WhatsApp link href = https://wa.me/919999999999?text=...",
+    "Inquiry form UI submission shows success state (Thank-you/sent text in body)",
+    "Gallery filter button (filter-granite) clickable and renders filtered items",
+    "Gallery item click opens fullscreen modal with image, title (e.g. 'Imperial Black') and close X",
+    "/admin/login -> after login redirects to /admin and shows admin-dashboard, inquiries/products tabs, new-product-form",
+    "Admin logout redirects away from /admin",
+    "/contact page renders with map iframe and contact cards",
+    "Zero console errors observed during the run"
+  ],
+  "failed": [
+    {
+      "area": "Frontend / Gallery",
+      "issue": "Gallery card image is intercepted by inner hover ring div (absolute inset-0) on standard click; a non-hovered automated click hits the ring overlay instead of the image, requiring force=True. Real mouse users hover first so it works in practice, but it is a click-target hit-region issue worth raising pointer-events:none on the decorative ring overlay.",
+      "evidence": "Playwright: '<div class=\"absolute inset-0 ring-1 ring-transparent group-hover:ring-[var(--gold-1)]/40\"> intercepts pointer events'. Forced click opened the modal correctly.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "(LOW) In Gallery.jsx, add `pointer-events-none` to the decorative ring overlay div so the gallery card click target isn't intercepted on first click."
+  ],
+  "success_rate": {"backend": "100%", "frontend": "~95%"},
+  "retest_needed": false,
+  "full_testing_deferred": true,
+  "notes": "Email notifications intentionally deferred (DB-only). Admin auto-seed working. WhatsApp number is placeholder +91 9999999999 as stated."
+}
