@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES } from "@/data/content";
 import { HOME } from "@/constants/testIds";
+import { api } from "@/lib/api";
+import RevealText from "@/components/RevealText";
 
-function Card({ cat, idx }) {
+function Card({ cat, idx, sample }) {
   const ref = useRef(null);
   const onMove = (e) => {
     const el = ref.current; if (!el) return;
@@ -38,12 +40,35 @@ function Card({ cat, idx }) {
         <p className="text-sm text-[var(--text-muted)] leading-relaxed max-w-xs opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700">
           {cat.description}
         </p>
+        {sample && (
+          <div className="mt-4 flex items-center gap-2 text-[0.62rem] tracking-[0.3em] uppercase text-white/60 opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-700 delay-100">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold-1)]" /> {sample}
+          </div>
+        )}
       </div>
     </motion.div>
   );
 }
 
 export default function ProductShowcase() {
+  const [productCounts, setProductCounts] = useState({});
+  const [samples, setSamples] = useState({});
+
+  useEffect(() => {
+    let alive = true;
+    api.get("/products").then(({ data }) => {
+      if (!alive) return;
+      const counts = {}; const sampleByCat = {};
+      data.forEach((p) => {
+        counts[p.category] = (counts[p.category] || 0) + 1;
+        if (p.featured && !sampleByCat[p.category]) sampleByCat[p.category] = p.name;
+      });
+      data.forEach((p) => { if (!sampleByCat[p.category]) sampleByCat[p.category] = p.name; });
+      setProductCounts(counts); setSamples(sampleByCat);
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
   return (
     <section id="products" data-testid={HOME.productShowcase} className="relative py-32 lg:py-40 px-6 lg:px-12 bg-[var(--bg-primary)]">
       <div className="max-w-[1500px] mx-auto">
@@ -53,16 +78,23 @@ export default function ProductShowcase() {
               <div className="gold-divider" />
               <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">The Collection</span>
             </div>
-            <h2 className="font-display text-5xl lg:text-7xl leading-[1] max-w-3xl">
-              Surfaces that <em className="not-italic text-gold-gradient">define</em> a space.
-            </h2>
+            <RevealText as="h2" className="font-display text-5xl lg:text-7xl leading-[1] max-w-3xl">
+              {["Surfaces that ", <em key="d">define</em>, " a space."]}
+            </RevealText>
           </div>
           <p className="text-[var(--text-muted)] max-w-md leading-relaxed">
             Four signature categories. Curated globally. Engineered with the precision of a master craftsman, presented with the silence of a private gallery.
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
-          {CATEGORIES.map((c, i) => (<Card key={c.key} cat={c} idx={i} />))}
+          {CATEGORIES.map((c, i) => (
+            <Card
+              key={c.key}
+              cat={{ ...c, description: productCounts[c.key] ? `${c.description} ${productCounts[c.key]}+ slabs in stock.` : c.description }}
+              idx={i}
+              sample={samples[c.key]}
+            />
+          ))}
         </div>
       </div>
     </section>

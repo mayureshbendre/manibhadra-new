@@ -232,6 +232,40 @@ async def seed_admin():
         })
         logger.info("Seeded default admin")
 
+    # Seed demo products idempotently if collection empty
+    if await db.products.count_documents({}) == 0:
+        demo = [
+            {"name": "Imperial Black", "category": "granite", "origin": "India", "finish": "Polished",
+             "description": "Deep jet-black granite with subtle silver flecks.",
+             "image_url": "https://images.unsplash.com/photo-1604147706283-d7119b5b822c?w=900&q=80", "featured": True},
+            {"name": "Steel Grey", "category": "granite", "origin": "India", "finish": "Leathered",
+             "description": "Architectural grey granite, ideal for facades.",
+             "image_url": "https://images.unsplash.com/photo-1601106605971-f3d2f1bd0d8a?w=900&q=80", "featured": False},
+            {"name": "Galaxy Gold", "category": "granite", "origin": "Brazil", "finish": "Polished",
+             "description": "Gold-fleck black granite — gallery-grade slabs.",
+             "image_url": "https://images.unsplash.com/photo-1615529182904-14819c35db37?w=900&q=80", "featured": True},
+            {"name": "Statuario Veneto", "category": "marble", "origin": "Italy", "finish": "Polished",
+             "description": "Crisp white marble with bold grey veining.",
+             "image_url": "https://images.unsplash.com/photo-1615873968403-89e068629265?w=900&q=80", "featured": True},
+            {"name": "Calacatta Gold", "category": "marble", "origin": "Italy", "finish": "Polished",
+             "description": "Warm gold-veined marble — palatial feature surface.",
+             "image_url": "https://images.unsplash.com/photo-1618220179428-22790b461013?w=900&q=80", "featured": True},
+            {"name": "Onyx Aurora", "category": "marble", "origin": "Iran", "finish": "Backlit",
+             "description": "Translucent onyx — designed for backlit feature walls.",
+             "image_url": "https://images.unsplash.com/photo-1604147495798-57beb5d6af73?w=900&q=80", "featured": False},
+            {"name": "Architectural Grid", "category": "tiles", "origin": "Spain", "finish": "Matte",
+             "description": "Large-format porcelain in a precision-grid pattern.",
+             "image_url": "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=900&q=80", "featured": False},
+            {"name": "Atelier Brushed Brass", "category": "sanitary", "origin": "Italy", "finish": "Brushed Brass",
+             "description": "Designer faucet collection with hand-finished brass.",
+             "image_url": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=900&q=80", "featured": True},
+        ]
+        for d in demo:
+            d["id"] = str(uuid.uuid4())
+            d["created_at"] = now_iso()
+        await db.products.insert_many(demo)
+        logger.info("Seeded %d demo products", len(demo))
+
 
 @app.on_event("shutdown")
 async def shutdown_db():

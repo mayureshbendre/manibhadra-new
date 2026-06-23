@@ -1,11 +1,19 @@
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, Sparkles } from "lucide-react";
 import { HOME } from "@/constants/testIds";
 import { HERO_VIDEO_POSTER } from "@/data/content";
+import RevealText from "@/components/RevealText";
+import Magnetic from "@/components/Magnetic";
 
 export default function Hero() {
   const ref = useRef(null);
+  const { scrollY } = useScroll();
+  const yImg = useTransform(scrollY, [0, 800], [0, 200]);
+  const yText = useTransform(scrollY, [0, 800], [0, -80]);
+  const opacity = useTransform(scrollY, [0, 600], [1, 0]);
+  const scale = useTransform(scrollY, [0, 800], [1.1, 1.25]);
+
   useEffect(() => {
     const onMove = (e) => {
       if (!ref.current) return;
@@ -21,22 +29,12 @@ export default function Hero() {
   }, []);
 
   return (
-    <section
-      data-testid={HOME.hero}
-      ref={ref}
-      className="relative min-h-screen w-full overflow-hidden grain spotlight"
-    >
-      {/* Background image with parallax */}
-      <div className="absolute inset-0">
-        <img
-          src={HERO_VIDEO_POSTER}
-          alt="Luxury granite quarry"
-          className="w-full h-full object-cover scale-110 opacity-50"
-        />
+    <section data-testid={HOME.hero} ref={ref} className="relative min-h-screen w-full overflow-hidden grain spotlight">
+      <motion.div className="absolute inset-0" style={{ y: yImg, scale }}>
+        <img src={HERO_VIDEO_POSTER} alt="Luxury granite quarry" className="w-full h-full object-cover opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[var(--bg-primary)]" />
-      </div>
+      </motion.div>
 
-      {/* Floating gold particles */}
       <div className="absolute inset-0 pointer-events-none">
         {Array.from({ length: 18 }).map((_, i) => (
           <span
@@ -54,7 +52,7 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="relative z-10 flex flex-col items-start justify-center min-h-screen max-w-[1500px] mx-auto px-6 lg:px-12 pt-32 pb-24">
+      <motion.div style={{ y: yText, opacity }} className="relative z-10 flex flex-col items-start justify-center min-h-screen max-w-[1500px] mx-auto px-6 lg:px-12 pt-32 pb-24">
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
@@ -67,21 +65,15 @@ export default function Hero() {
           </span>
         </motion.div>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.4, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-5xl sm:text-7xl lg:text-[8.2rem] leading-[0.95] tracking-tight max-w-5xl"
-        >
-          Building <em className="not-italic text-gold-gradient">trust</em>
-          <br />
-          in <span className="shimmer-text">stone.</span>
-        </motion.h1>
+        <RevealText as="h1" className="font-display text-5xl sm:text-7xl lg:text-[8.2rem] leading-[0.95] tracking-tight max-w-5xl">
+          {["Building ", <em key="trust">trust</em>, " in ", <em key="stone">stone.</em>]}
+        </RevealText>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.6 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, delay: 0.5 }}
           className="mt-10 text-lg lg:text-xl text-[var(--text-muted)] max-w-xl leading-relaxed"
         >
           Premium Granite, Marble, Onyx, Tiles & luxury surface solutions —
@@ -90,28 +82,23 @@ export default function Hero() {
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, delay: 0.85 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, delay: 0.75 }}
           className="mt-12 flex flex-wrap items-center gap-4"
         >
-          <a data-testid={HOME.heroPrimaryCta} href="#products" className="btn-gold" data-magnetic>
-            Explore Collection
-          </a>
-          <a data-testid={HOME.heroSecondaryCta} href="#inquiry" className="btn-ghost" data-magnetic>
-            Request Quote
-          </a>
+          <Magnetic><a data-testid={HOME.heroPrimaryCta} href="#products" className="btn-gold">Explore Collection</a></Magnetic>
+          <Magnetic><a data-testid={HOME.heroSecondaryCta} href="#inquiry" className="btn-ghost">Request Quote</a></Magnetic>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 1 }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4, duration: 1 }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-[var(--text-muted)]"
         >
           <span className="text-[0.62rem] tracking-[0.4em] uppercase">Scroll</span>
           <ChevronDown className="w-4 h-4 animate-bounce" />
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -61,7 +61,6 @@ export default function Gallery() {
                 <img
                   src={g.src}
                   alt={g.name}
-                  loading="lazy"
                   style={{ height: g.h }}
                   className="w-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-110"
                 />
