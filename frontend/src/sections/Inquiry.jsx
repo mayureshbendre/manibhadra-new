@@ -51,7 +51,7 @@ export default function Inquiry() {
           <div className="mt-12 space-y-4">
             <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="block glass glass-gold p-5 hover:bg-white/[0.04] transition group">
               <div className="text-[0.65rem] tracking-[0.3em] uppercase text-[var(--gold-2)]">WhatsApp Direct</div>
-              <div className="font-display text-2xl mt-1 group-hover:text-[var(--gold-1)] transition">+91 9999 999 999</div>
+              <div className="font-display text-2xl mt-1 group-hover:text-[var(--gold-1)] transition">+91 90406 78380</div>
             </a>
             <a href={`mailto:${COMPANY.email}`} className="block glass glass-gold p-5 hover:bg-white/[0.04] transition group">
               <div className="text-[0.65rem] tracking-[0.3em] uppercase text-[var(--gold-2)]">Email Studio</div>

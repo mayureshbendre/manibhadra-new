@@ -13,11 +13,11 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-export const WHATSAPP_NUMBER = "919999999999"; // placeholder, configurable
+export const WHATSAPP_NUMBER = "919040678380";
 export const COMPANY = {
   name: "Manibhadra Stone LLP",
   tagline: "Building Trust in Stone",
   email: "sales@manibhadrastone.com",
-  phone: "+91 99999 99999",
+  phone: "+91 90406 78380",
   address: "Manibhadra Stone Yard, Granite Quarter, India",
 };

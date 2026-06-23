@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/constants/testIds";
+import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const LINKS = [
   { k: "collection", label: "Collection", href: "/#products" },
@@ -56,12 +57,16 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:flex items-center gap-4">
+          <ThemeSwitcher />
           <a data-testid={NAV.cta} href="/#inquiry" className="btn-gold">Request Quote</a>
         </div>
 
-        <button data-testid={NAV.menuToggle} onClick={() => setOpen((s) => !s)} className="lg:hidden text-white">
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="lg:hidden flex items-center gap-3">
+          <ThemeSwitcher />
+          <button data-testid={NAV.menuToggle} onClick={() => setOpen((s) => !s)} className="text-white">
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       {open && (
