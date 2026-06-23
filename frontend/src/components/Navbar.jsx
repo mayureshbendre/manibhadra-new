@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { NAV } from "@/constants/testIds";
+import { useThemeCopy } from "@/data/themeContent";
 import ThemeSwitcher from "@/components/ThemeSwitcher";
 
 const LINKS = [
@@ -17,6 +18,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const loc = useLocation();
+  const c = useThemeCopy();
   useEffect(() => {
     let last = 0;
     const onScroll = () => {
@@ -38,8 +40,8 @@ export default function Navbar() {
         <Link data-testid={NAV.logo} to="/" className="flex items-center gap-3 group">
           <span className="w-9 h-9 rounded-sm bg-gold-gradient flex items-center justify-center text-black font-display text-xl font-semibold">M</span>
           <div className="leading-tight">
-            <div className="font-display text-[1.05rem] tracking-wider text-white">MANIBHADRA</div>
-            <div className="text-[0.62rem] tracking-[0.3em] text-[var(--text-muted)] uppercase">Stone · LLP</div>
+            <div className="font-display text-[1.05rem] tracking-wider text-[var(--text-primary)]">MANIBHADRA</div>
+            <div className="text-[0.62rem] tracking-[0.3em] text-[var(--text-muted)] uppercase transition-opacity duration-700">{c.tagline}</div>
           </div>
         </Link>
 

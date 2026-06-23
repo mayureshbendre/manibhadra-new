@@ -3,6 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { GALLERY } from "@/data/content";
 import { HOME } from "@/constants/testIds";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
+import RevealText from "@/components/RevealText";
 
 const FILTERS = [
   { k: "all", label: "All" },
@@ -15,6 +18,8 @@ const FILTERS = [
 export default function Gallery() {
   const [filter, setFilter] = useState("all");
   const [active, setActive] = useState(null);
+  const c = useThemeCopy();
+  const { theme } = useTheme();
   const items = filter === "all" ? GALLERY : GALLERY.filter((g) => g.cat === filter);
 
   return (
@@ -24,11 +29,11 @@ export default function Gallery() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="gold-divider" />
-              <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">Gallery Wall</span>
+              <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.galleryKicker}</span>
             </div>
-            <h2 className="font-display text-5xl lg:text-7xl leading-[1]">
-              Walk through the <em className="not-italic text-gold-gradient">atelier</em>.
-            </h2>
+            <RevealText key={`gal-${theme}`} as="h2" className="font-display text-5xl lg:text-7xl leading-[1]">
+              {renderTitle(c.galleryTitle)}
+            </RevealText>
           </div>
           <div className="flex flex-wrap gap-2 no-scrollbar overflow-x-auto">
             {FILTERS.map((f) => (

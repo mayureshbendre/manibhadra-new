@@ -48,6 +48,8 @@
   --border-gold: rgba(201, 168, 106, 0.3);
   --selection-fg: #0A1F1A;
 }
+[data-theme="emerald"] .spotlight { background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(201,168,106,0.13), transparent 60%); }
+[data-theme="emerald"] .btn-gold:hover { box-shadow: 0 22px 50px -12px rgba(201,168,106,0.5); }
 
 @layer base {
   :root {

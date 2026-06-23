@@ -1,12 +1,17 @@
 import { useState, useRef } from "react";
 import { VISUALIZER_PAIRS } from "@/data/content";
 import { HOME } from "@/constants/testIds";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
+import RevealText from "@/components/RevealText";
 
 export default function StoneVisualizer() {
   const [pairIdx, setPairIdx] = useState(0);
   const [pos, setPos] = useState(50);
   const ref = useRef(null);
   const dragging = useRef(false);
+  const c = useThemeCopy();
+  const { theme } = useTheme();
 
   const onDown = () => { dragging.current = true; };
   const onUp = () => { dragging.current = false; };
@@ -25,13 +30,13 @@ export default function StoneVisualizer() {
         <div className="text-center mb-12 max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="gold-divider" />
-            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">Stone Visualizer</span>
+            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.visualizerKicker}</span>
             <div className="gold-divider" />
           </div>
-          <h2 className="font-display text-5xl lg:text-6xl leading-[1.05]">
-            Compare textures, <em className="not-italic text-gold-gradient">live</em>.
-          </h2>
-          <p className="text-[var(--text-muted)] mt-6">Drag the divider to compare two surfaces side-by-side.</p>
+          <RevealText key={`vz-${theme}`} as="h2" className="font-display text-5xl lg:text-6xl leading-[1.05]">
+            {renderTitle(c.visualizerTitle)}
+          </RevealText>
+          <p className="text-[var(--text-muted)] mt-6">{c.visualizerSub}</p>
         </div>
 
         <div

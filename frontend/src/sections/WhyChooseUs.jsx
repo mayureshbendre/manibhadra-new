@@ -2,10 +2,15 @@ import { motion } from "framer-motion";
 import { Award, Globe2, Boxes, Truck, Headphones, Handshake } from "lucide-react";
 import { WHY } from "@/data/content";
 import { HOME } from "@/constants/testIds";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
+import RevealText from "@/components/RevealText";
 
 const ICONS = [Award, Globe2, Boxes, Truck, Headphones, Handshake];
 
 export default function WhyChooseUs() {
+  const c = useThemeCopy();
+  const { theme } = useTheme();
   return (
     <section id="why" data-testid={HOME.whyChooseUs} className="relative py-32 px-6 lg:px-12 bg-[var(--bg-secondary)] overflow-hidden">
       <div className="absolute inset-0 spotlight pointer-events-none" />
@@ -13,12 +18,12 @@ export default function WhyChooseUs() {
         <div className="text-center mb-20 max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="gold-divider" />
-            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">Why Manibhadra</span>
+            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.whyKicker}</span>
             <div className="gold-divider" />
           </div>
-          <h2 className="font-display text-5xl lg:text-6xl leading-[1.05]">
-            A standard that <em className="not-italic text-gold-gradient">elevates</em> every project.
-          </h2>
+          <RevealText key={`why-${theme}`} as="h2" className="font-display text-5xl lg:text-6xl leading-[1.05]">
+            {renderTitle(c.whyTitle)}
+          </RevealText>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 grid-flow-dense gap-4 lg:gap-5">

@@ -11,7 +11,7 @@ export default function FloatingActions() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3 items-end">
+    <div className="fixed bottom-20 right-6 z-50 flex flex-col gap-3 items-end">
       <a
         data-testid={FLOAT.whatsapp}
         href={`https://wa.me/${WHATSAPP_NUMBER}?text=Hello%20Manibhadra%20Stone%2C%20I'd%20like%20to%20enquire%20about%20your%20premium%20stone%20collection.`}

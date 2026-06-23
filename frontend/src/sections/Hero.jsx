@@ -3,11 +3,15 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronDown, Sparkles } from "lucide-react";
 import { HOME } from "@/constants/testIds";
 import { HERO_VIDEO_POSTER } from "@/data/content";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
 import RevealText from "@/components/RevealText";
 import Magnetic from "@/components/Magnetic";
 
 export default function Hero() {
   const ref = useRef(null);
+  const c = useThemeCopy();
+  const { theme } = useTheme();
   const { scrollY } = useScroll();
   const yImg = useTransform(scrollY, [0, 800], [0, 200]);
   const yText = useTransform(scrollY, [0, 800], [0, -80]);
@@ -61,12 +65,12 @@ export default function Hero() {
         >
           <div className="gold-divider" />
           <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)] flex items-center gap-2">
-            <Sparkles className="w-3 h-3" /> Luxury Stone Atelier · Est. 2008
+            <Sparkles className="w-3 h-3" /> {c.heroKicker}
           </span>
         </motion.div>
 
-        <RevealText as="h1" className="font-display text-5xl sm:text-7xl lg:text-[8.2rem] leading-[0.95] tracking-tight max-w-5xl">
-          {["Building ", <em key="trust">trust</em>, " in ", <em key="stone">stone.</em>]}
+        <RevealText key={`hero-${theme}`} as="h1" className="font-display text-5xl sm:text-7xl lg:text-[8.2rem] leading-[0.95] tracking-tight max-w-5xl">
+          {renderTitle(c.heroTitle)}
         </RevealText>
 
         <motion.p
@@ -76,8 +80,7 @@ export default function Hero() {
           transition={{ duration: 1.2, delay: 0.5 }}
           className="mt-10 text-lg lg:text-xl text-[var(--text-muted)] max-w-xl leading-relaxed"
         >
-          Premium Granite, Marble, Onyx, Tiles & luxury surface solutions —
-          curated for India's most discerning architects, designers & homes.
+          {c.heroSub}
         </motion.p>
 
         <motion.div

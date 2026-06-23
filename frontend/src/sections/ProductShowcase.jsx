@@ -4,6 +4,8 @@ import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES } from "@/data/content";
 import { HOME } from "@/constants/testIds";
 import { api } from "@/lib/api";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
 import RevealText from "@/components/RevealText";
 
 function Card({ cat, idx, sample }) {
@@ -53,6 +55,8 @@ function Card({ cat, idx, sample }) {
 export default function ProductShowcase() {
   const [productCounts, setProductCounts] = useState({});
   const [samples, setSamples] = useState({});
+  const c = useThemeCopy();
+  const { theme } = useTheme();
 
   useEffect(() => {
     let alive = true;
@@ -76,14 +80,14 @@ export default function ProductShowcase() {
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="gold-divider" />
-              <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">The Collection</span>
+              <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.showcaseKicker}</span>
             </div>
-            <RevealText as="h2" className="font-display text-5xl lg:text-7xl leading-[1] max-w-3xl">
-              {["Surfaces that ", <em key="d">define</em>, " a space."]}
+            <RevealText key={`sc-${theme}`} as="h2" className="font-display text-5xl lg:text-7xl leading-[1] max-w-3xl">
+              {renderTitle(c.showcaseTitle)}
             </RevealText>
           </div>
           <p className="text-[var(--text-muted)] max-w-md leading-relaxed">
-            Four signature categories. Curated globally. Engineered with the precision of a master craftsman, presented with the silence of a private gallery.
+            {c.showcaseSub}
           </p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">

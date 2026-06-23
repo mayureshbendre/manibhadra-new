@@ -4,6 +4,9 @@ import { Send, Check } from "lucide-react";
 import { toast } from "sonner";
 import { api, WHATSAPP_NUMBER, COMPANY } from "@/lib/api";
 import { HOME } from "@/constants/testIds";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
+import RevealText from "@/components/RevealText";
 
 const INTERESTS = ["Granite", "Marble & Onyx", "Tiles", "Sanitary", "Multi-category"];
 
@@ -11,6 +14,8 @@ export default function Inquiry() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", interest: "Granite", message: "" });
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
+  const c = useThemeCopy();
+  const { theme } = useTheme();
 
   const onChange = (k) => (e) => setForm((s) => ({ ...s, [k]: e.target.value }));
 
@@ -40,13 +45,13 @@ export default function Inquiry() {
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9 }}>
           <div className="flex items-center gap-3 mb-6">
             <div className="gold-divider" />
-            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">Begin a Project</span>
+            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.inquiryKicker}</span>
           </div>
-          <h2 className="font-display text-5xl lg:text-7xl leading-[0.98]">
-            Let's build something <em className="not-italic text-gold-gradient">extraordinary.</em>
-          </h2>
+          <RevealText key={`inq-${theme}`} as="h2" className="font-display text-5xl lg:text-7xl leading-[0.98]">
+            {renderTitle(c.inquiryTitle)}
+          </RevealText>
           <p className="text-[var(--text-muted)] mt-8 leading-relaxed max-w-md">
-            Share your project details and our luxury stone consultant will respond within 24 hours with curated recommendations.
+            {c.inquirySub}
           </p>
           <div className="mt-12 space-y-4">
             <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer" className="block glass glass-gold p-5 hover:bg-white/[0.04] transition group">

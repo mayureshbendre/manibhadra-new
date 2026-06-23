@@ -1,21 +1,26 @@
 import { Quote } from "lucide-react";
 import { TESTIMONIALS } from "@/data/content";
 import { HOME } from "@/constants/testIds";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
+import RevealText from "@/components/RevealText";
 
 export default function Testimonials() {
   const items = [...TESTIMONIALS, ...TESTIMONIALS];
+  const c = useThemeCopy();
+  const { theme } = useTheme();
   return (
     <section data-testid={HOME.testimonials} className="relative py-32 bg-[var(--bg-primary)] overflow-hidden">
       <div className="max-w-[1500px] mx-auto px-6 lg:px-12">
         <div className="text-center mb-14 max-w-2xl mx-auto">
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="gold-divider" />
-            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">Voices</span>
+            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.testKicker}</span>
             <div className="gold-divider" />
           </div>
-          <h2 className="font-display text-5xl lg:text-6xl leading-[1.05]">
-            Trusted by India's <em className="not-italic text-gold-gradient">finest studios</em>.
-          </h2>
+          <RevealText key={`tes-${theme}`} as="h2" className="font-display text-5xl lg:text-6xl leading-[1.05]">
+            {renderTitle(c.testTitle)}
+          </RevealText>
         </div>
       </div>
       <div className="relative">

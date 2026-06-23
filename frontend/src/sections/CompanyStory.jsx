@@ -2,10 +2,14 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { TIMELINE } from "@/data/content";
 import { HOME } from "@/constants/testIds";
+import { useThemeCopy, renderTitle } from "@/data/themeContent";
+import { useTheme } from "@/lib/theme";
 import RevealText from "@/components/RevealText";
 
 export default function CompanyStory() {
   const ref = useRef(null);
+  const c = useThemeCopy();
+  const { theme } = useTheme();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const yImg = useTransform(scrollYProgress, [0, 1], [80, -80]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.05, 1.0, 1.1]);
@@ -28,20 +32,20 @@ export default function CompanyStory() {
           />
           <div className="absolute -bottom-8 -right-8 glass glass-gold p-6 max-w-xs hidden lg:block">
             <span className="text-[0.6rem] tracking-[0.3em] uppercase text-[var(--gold-2)]">Since 2008</span>
-            <p className="font-display text-2xl mt-2">Three generations of stone craftsmanship.</p>
+            <p className="font-display text-2xl mt-2">{c.storyBadge}</p>
           </div>
         </motion.div>
 
         <div>
           <div className="flex items-center gap-3 mb-6">
             <div className="gold-divider" />
-            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">Our Story</span>
+            <span className="text-[0.7rem] tracking-[0.4em] uppercase text-[var(--gold-2)]">{c.storyKicker}</span>
           </div>
-          <RevealText as="h2" className="font-display text-5xl lg:text-6xl leading-[1.05] mb-8">
-            {["From quarry stone ", <em key="s">to luxury surface</em>, "."]}
+          <RevealText key={`st-${theme}`} as="h2" className="font-display text-5xl lg:text-6xl leading-[1.05] mb-8">
+            {renderTitle(c.storyTitle)}
           </RevealText>
           <p className="text-[var(--text-muted)] leading-relaxed mb-10 max-w-md">
-            Manibhadra Stone began with a single yard and a singular promise — that every slab leaving our doors must earn the trust of the architect, the designer, the homeowner.
+            {c.storyBody}
           </p>
 
           <div className="space-y-6 relative pl-8">
