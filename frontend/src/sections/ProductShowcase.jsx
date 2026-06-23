@@ -26,8 +26,8 @@ function Card({ cat, idx }) {
       className="tilt-card group relative overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-glass)] aspect-[4/5]"
     >
       <img src={cat.image} alt={cat.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-110" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-95" />
-      <div className="absolute inset-0 ring-1 ring-transparent group-hover:ring-[var(--gold-1)]/40 transition-all duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 transition-opacity duration-700 group-hover:opacity-95 pointer-events-none" />
+      <div className="absolute inset-0 ring-1 ring-transparent group-hover:ring-[var(--gold-1)]/40 transition-all duration-500 pointer-events-none" />
       <div className="absolute top-6 left-6 right-6 flex items-start justify-between">
         <span className="text-[0.62rem] tracking-[0.3em] uppercase text-[var(--gold-2)]">0{idx + 1} / 04</span>
         <ArrowUpRight className="w-5 h-5 text-white/60 group-hover:text-[var(--gold-1)] transition-all duration-500 group-hover:rotate-45" />
